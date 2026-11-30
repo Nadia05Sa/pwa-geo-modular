@@ -1,5 +1,5 @@
 /* Service Worker con precaché de geo-helper.js */
-var CACHE_NAME = 'geo-static-v1';
+var CACHE_NAME = 'geo-static-v3';
 var STATIC_FILES = [
   './',
   './index.html',
