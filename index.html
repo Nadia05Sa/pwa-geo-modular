@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Geolocalización Consciente PWA</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <h1>Geolocalización Consciente</h1>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Ubicación del reporte</h2>
+      <p class="texto">
+        Obtén coordenadas para etiquetar un reporte técnico. La solicitud solo se dispara
+        cuando tú lo confirmes.
+      </p>
+      <button id="btn-adjuntar-ubicacion" type="button">Adjuntar mi ubicación</button>
+    </section>
+
+    <section id="aviso-permiso" class="card aviso" hidden>
+      <h2>¿Por qué pedimos tu ubicación?</h2>
+      <p>
+        Necesitamos tu ubicación aproximada para adjuntar las coordenadas al reporte técnico
+        y calcular la sucursal más cercana. Puedes rechazar el permiso e ingresar tu zona manualmente.
+      </p>
+      <button id="btn-confirmar-ubicacion" type="button">Compartir mi ubicación</button>
+    </section>
+
+    <section id="resultado-ubicacion" class="card" hidden>
+      <h2>Resultado</h2>
+      <p id="coords-texto"></p>
+      <p id="precision-texto"></p>
+      <span id="etiqueta-precision" class="etiqueta"></span>
+    </section>
+
+    <section id="selector-zona" class="card aviso" hidden>
+      <h2>Selector manual de zona</h2>
+      <p id="mensaje-fallback" class="texto">
+        No fue posible usar GPS. Selecciona tu zona para continuar.
+      </p>
+      <label for="zona-manual">Zona / ciudad</label>
+      <select id="zona-manual">
+        <option value="">Selecciona una zona...</option>
+        <option value="Centro">Centro</option>
+        <option value="Norte">Norte</option>
+        <option value="Sur">Sur</option>
+        <option value="Oriente">Oriente</option>
+        <option value="Poniente">Poniente</option>
+      </select>
+      <button id="btn-guardar-zona" type="button">Guardar zona manual</button>
+      <p id="zona-guardada" class="texto" hidden></p>
+    </section>
+  </main>
+
+  <script src="./geo-helper.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
